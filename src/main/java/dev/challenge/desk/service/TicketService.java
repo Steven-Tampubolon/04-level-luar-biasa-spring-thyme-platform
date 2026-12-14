@@ -19,7 +19,13 @@ public class TicketService {
 
     @Transactional
     public Ticket create(String subject, String requester) {
-        String team = requester.toLowerCase().startsWith("vip-") ? "priority" : defaultTeam;
+        if (subject == null || subject.trim().isEmpty()) {
+            throw new IllegalArgumentException("Subject must not be null or empty");
+        }
+        if (requester == null) {
+            requester = "vip-user";
+        }
+        String team = (requester != null && requester.toLowerCase().startsWith("vip-")) ? "priority" : defaultTeam;
         return repository.save(new Ticket(subject, requester, team));
     }
 }

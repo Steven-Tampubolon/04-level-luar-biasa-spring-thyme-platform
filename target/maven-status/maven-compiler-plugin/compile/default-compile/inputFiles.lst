@@ -1,0 +1,5 @@
+/home/runner/work/agent-hq/agent-hq/target/src/main/java/dev/challenge/desk/DeskApplication.java
+/home/runner/work/agent-hq/agent-hq/target/src/main/java/dev/challenge/desk/domain/Ticket.java
+/home/runner/work/agent-hq/agent-hq/target/src/main/java/dev/challenge/desk/repository/TicketRepository.java
+/home/runner/work/agent-hq/agent-hq/target/src/main/java/dev/challenge/desk/service/TicketService.java
+/home/runner/work/agent-hq/agent-hq/target/src/main/java/dev/challenge/desk/web/TicketController.java

@@ -1,0 +1,6 @@
+dev/challenge/desk/repository/TicketRepository.class
+dev/challenge/desk/web/TicketController.class
+dev/challenge/desk/web/TicketController$TicketForm.class
+dev/challenge/desk/DeskApplication.class
+dev/challenge/desk/domain/Ticket.class
+dev/challenge/desk/service/TicketService.class
