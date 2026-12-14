@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service Desk</title><link rel="stylesheet" th:href="@{/styles.css}"></head>
+<body>
+<main class="shell">
+  <header><div><span class="eyebrow">SUPPORT OPERATIONS</span><h1>Service desk</h1><p>Track incoming requests and keep work moving.</p></div><div class="avatar">SD</div></header>
+  <section class="metrics"><div><span>Open tickets</span><strong th:text="${tickets.size()}">0</strong></div><div><span>Workspace</span><strong>Frontline</strong></div></section>
+  <div class="grid">
+    <section class="panel"><div class="section-head"><h2>Recent tickets</h2><span class="tag">All requests</span></div>
+      <div class="ticket" th:each="ticket : ${tickets}"><div class="dot"></div><div class="ticket-info"><strong th:text="${ticket.subject}">Printer offline</strong><p><span th:text="${ticket.requester}">Nadia</span> · <span th:text="${ticket.team}">frontline</span></p></div><time th:text="${#temporals.format(ticket.createdAt, 'dd MMM')}">Today</time></div>
+      <p class="empty" th:if="${tickets.isEmpty()}">No tickets yet.</p>
+    </section>
+    <section class="panel"><h2>Create a ticket</h2>
+      <form th:action="@{/tickets}" th:object="${form}" method="post">
+        <label>Subject<input th:field="*{subject}" placeholder="What needs attention?"></label>
+        <small class="validation" th:errors="*{subject}"></small>
+        <label>Requester<input th:field="*{requester}" placeholder="Name or requester ID"></label>
+        <small class="validation" th:errors="*{requester}"></small>
+        <button type="submit">Create ticket</button>
+      </form>
+    </section>
+  </div>
+</main>
+</body></html>
